@@ -1,0 +1,84 @@
+{
+  "total_candidates": 100051,
+  "categories": [
+    "distributed_systems",
+    "embeddings",
+    "evaluation",
+    "fine_tuning",
+    "llm",
+    "machine_learning",
+    "product_engineering",
+    "programming",
+    "ranking",
+    "retrieval",
+    "vector_database"
+  ],
+  "category_stats": {
+    "distributed_systems": {
+      "mean": 0.7196,
+      "max": 6,
+      "nonzero_count": 54131,
+      "nonzero_pct": 54.1
+    },
+    "embeddings": {
+      "mean": 0.1016,
+      "max": 2,
+      "nonzero_count": 7554,
+      "nonzero_pct": 7.55
+    },
+    "evaluation": {
+      "mean": 0.0,
+      "max": 0,
+      "nonzero_count": 0,
+      "nonzero_pct": 0.0
+    },
+    "fine_tuning": {
+      "mean": 0.0931,
+      "max": 4,
+      "nonzero_count": 8822,
+      "nonzero_pct": 8.82
+    },
+    "llm": {
+      "mean": 0.2154,
+      "max": 4,
+      "nonzero_count": 11370,
+      "nonzero_pct": 11.36
+    },
+    "machine_learning": {
+      "mean": 0.8895,
+      "max": 11,
+      "nonzero_count": 54659,
+      "nonzero_pct": 54.63
+    },
+    "product_engineering": {
+      "mean": 0.597,
+      "max": 5,
+      "nonzero_count": 47402,
+      "nonzero_pct": 47.38
+    },
+    "programming": {
+      "mean": 3.5885,
+      "max": 12,
+      "nonzero_count": 98722,
+      "nonzero_pct": 98.67
+    },
+    "ranking": {
+      "mean": 0.0648,
+      "max": 2,
+      "nonzero_count": 6396,
+      "nonzero_pct": 6.39
+    },
+    "retrieval": {
+      "mean": 0.2298,
+      "max": 5,
+      "nonzero_count": 12431,
+      "nonzero_pct": 12.42
+    },
+    "vector_database": {
+      "mean": 0.1566,
+      "max": 4,
+      "nonzero_count": 12052,
+      "nonzero_pct": 12.05
+    }
+  }
+}

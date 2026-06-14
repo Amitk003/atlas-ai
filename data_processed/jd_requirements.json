@@ -1,0 +1,179 @@
+{
+  "job_title": "Senior AI Engineer — Founding Team",
+  "company": "Redrob AI (Series A AI-native talent intelligence platform)",
+  "location": "Pune/Noida, India (Hybrid — flexible cadence) | Open to relocation candidates from Tier-1 Indian cities",
+  "experience_range": {
+    "min_years": 5,
+    "max_years": 9,
+    "flexible": true,
+    "preferred_notice_days": 30
+  },
+  "must_have_skills": [
+    "Production experience with embeddings-based retrieval systems (sentence-transformers, OpenAI embeddings, BGE, E5, or similar) deployed to real users.",
+    "Production experience with vector databases or hybrid search infrastructure — Pinecone, Weaviate, Qdrant, Milvus, OpenSearch, Elasticsearch, FAISS, or something similar.",
+    "Strong Python.",
+    "Hands-on experience designing evaluation frameworks for ranking systems — NDCG, MRR, MAP, offline-to-online correlation, A/B test interpretation."
+  ],
+  "nice_to_have_skills": [
+    "LLM fine-tuning experience (LoRA, QLoRA, PEFT)",
+    "Experience with learning-to-rank models (XGBoost-based or neural)",
+    "Prior exposure to HR-tech, recruiting tech, or marketplace products",
+    "Background in distributed systems or large-scale inference optimization",
+    "Open-source contributions in the AI/ML space"
+  ],
+  "preferred_skills": [],
+  "disqualifiers": [
+    "Title-chasers.",
+    "Framework enthusiasts.",
+    "People who have only worked at consulting firms (TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini, etc.) in their entire career. We've had bad fit experiences in both directions.",
+    "People whose primary expertise is computer vision, speech, or robotics without significant NLP/IR exposure. We respect your work but you'd be re-learning fundamentals here.",
+    "People whose work has been entirely on closed-source proprietary systems for 5+ years without external validation (papers, talks, open-source). We need to see how you think, not just trust that you can think."
+  ],
+  "leadership_requirements": {
+    "required": true,
+    "level": "founding_ic",
+    "team_size": "4-12 (growing)",
+    "signals": [
+      "mentoring",
+      "management",
+      "founding_team",
+      "team_growth"
+    ]
+  },
+  "startup_requirements": {
+    "required": true,
+    "preferred": true,
+    "signals": [
+      "series a",
+      "early-stage startups",
+      "scrappy",
+      "founding team",
+      "move fast",
+      "break things",
+      "ship a working ranker in a week",
+      "suboptimal"
+    ]
+  },
+  "domain_requirements": {
+    "domains": [
+      "search_systems",
+      "ranking_systems",
+      "retrieval_systems",
+      "recommendation_systems",
+      "matching_systems",
+      "hr_tech",
+      "hr_tech",
+      "marketplace",
+      "talent_intelligence"
+    ],
+    "product_types": [
+      "ranking",
+      "search",
+      "matching"
+    ],
+    "specific_exposure": []
+  },
+  "requirement_weights": {
+    "retrieval": 1.0,
+    "ranking": 1.0,
+    "llm": 0.6,
+    "machine_learning": 0.6,
+    "programming": 1.0,
+    "evaluation": 0.9,
+    "leadership": 0.8,
+    "startup": 0.8,
+    "hr_tech": 0.5,
+    "marketplace": 0.5,
+    "talent_intelligence": 0.5
+  },
+  "candidate_fit_dimensions": {
+    "technical_depth": 0.583,
+    "retrieval_expertise": 0.333,
+    "llm_expertise": 0.3,
+    "startup_readiness": 0.8,
+    "leadership": 0.8,
+    "experience_band": 0.467,
+    "experience_min_years": 5,
+    "experience_max_years": 9,
+    "experience_flexible": true,
+    "domain_fit": 0.75,
+    "notice_period_preference_days": 30,
+    "availability": 0.7,
+    "evaluation_rigor": 0.9
+  },
+  "disqualification_rules": [
+    {
+      "rule_id": "no_production_experience",
+      "description": "Pure research background without production deployment",
+      "dimension": "experience_band",
+      "threshold": 0.3,
+      "operator": "lt",
+      "penalty": 0.8
+    },
+    {
+      "rule_id": "shallow_llm_experience",
+      "description": "Only recent LLM/LangChain projects without pre-LLM ML experience",
+      "dimension": "llm_expertise",
+      "threshold": 0.8,
+      "operator": "lt",
+      "penalty": 0.5
+    },
+    {
+      "rule_id": "no_recent_coding",
+      "description": "Hasn't written production code in last 18 months",
+      "dimension": "technical_depth",
+      "threshold": 0.5,
+      "operator": "lt",
+      "penalty": 0.7
+    },
+    {
+      "rule_id": "title_chaser",
+      "description": "Frequent job hopping for title progression",
+      "dimension": "startup_readiness",
+      "threshold": 0.4,
+      "operator": "lt",
+      "penalty": 0.6
+    },
+    {
+      "rule_id": "framework_only",
+      "description": "Framework enthusiast without systems thinking",
+      "dimension": "technical_depth",
+      "threshold": 0.4,
+      "operator": "lt",
+      "penalty": 0.7
+    },
+    {
+      "rule_id": "consulting_only",
+      "description": "Entire career in consulting/services firms",
+      "dimension": "startup_readiness",
+      "threshold": 0.3,
+      "operator": "lt",
+      "penalty": 0.5
+    },
+    {
+      "rule_id": "unavailable_candidate",
+      "description": "Not active on platform / very low response rate",
+      "dimension": "availability",
+      "threshold": 0.2,
+      "operator": "lt",
+      "penalty": 0.9
+    }
+  ],
+  "culture_signals": [
+    "async-first",
+    "write a lot",
+    "disagree openly",
+    "decide quickly",
+    "move fast",
+    "break things",
+    "scrappy",
+    "product-engineering",
+    "founding team"
+  ],
+  "key_activities": [
+    "Audit what we currently have (it's mostly BM25 + rule-based scoring, working but not great). Identify the 3-4 highest-leverage things to fix.",
+    "Ship a v2 ranking system that demonstrably improves recruiter-engagement metrics. This will involve embeddings, hybrid retrieval, and probably some LLM-based re-ranking, but the architecture is your call.",
+    "Set up the evaluation infrastructure — offline benchmarks, online A/B testing, recruiter-feedback loops — so we can keep improving without flying blind."
+  ],
+  "role_summary": "Let's be honest about this role\nWe're going to write this JD differently from most. We're a Series A company that just raised our round and we're building a new AI Engineering org from scratch. This is the kind of role where the JD changes every six months because the company changes every six months. So instead of pretending we have a fixed checklist, we're going to tell you what we actually need and what we've gotten wrong before.\nIf you've spent your career at Google or Meta and you want a we"
+}

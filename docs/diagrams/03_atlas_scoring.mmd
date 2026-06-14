@@ -1,0 +1,40 @@
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
+flowchart TB
+    %% Input Signals Layer
+    subgraph INPUT_SIGNALS ["INPUT SIGNALS"]
+        tech["<b>Technical Score</b><br/>x25%<br/><small>Skill counts, proficiency, assessments</small>"]
+        exp["<b>Experience Score</b><br/>x20%<br/><small>Years, seniority, leadership, career progression</small>"]
+        beh["<b>Behavior Score</b><br/>x20%<br/><small>GitHub, recruiter engagement, visibility</small>"]
+        avail["<b>Availability Score</b><br/>x15%<br/><small>Notice period, open-to-work, recent activity</small>"]
+        risk["<b>Risk Score</b><br/>x20%<br/><small>Duplicate penalty, anomaly, timeline consistency</small>"]
+    end
+
+    %% Scoring Engine Layer
+    subgraph SCORING_ENGINE ["ATLAS SCORING ENGINE"]
+        atlas_score["<b>Atlas Score</b><br/><small>Weighted combination of 5 dimensions</small>"]
+    end
+
+    %% Output & Decision Intermediates
+    req_match["<b>Requirement Match</b><br/><small>Skills x JD Weights + Experience + Leadership</small>"]
+    disq["<b>Disqualification Penalty</b><br/><small>Pure research, consulting-only, framework enthusiasts</small>"]
+
+    %% Final Output Layer
+    subgraph FINAL_OUTPUT ["FINAL OUTPUT"]
+        hybrid["<b>Hybrid Score</b><br/>0.80 x Atlas + 0.20 x Semantic<br/><small>(BGE Embeddings)</small>"]
+        final_rank["<b>Final Ranking & Decisions</b>"]
+    end
+
+    %% Routing
+    tech --> atlas_score
+    exp --> atlas_score
+    beh --> atlas_score
+    avail --> atlas_score
+    risk --> atlas_score
+
+    atlas_score --> req_match
+    atlas_score --> disq
+    atlas_score --> hybrid
+
+    req_match --> hybrid
+    disq --> hybrid
+    hybrid --> final_rank

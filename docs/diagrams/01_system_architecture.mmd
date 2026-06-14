@@ -1,0 +1,65 @@
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
+flowchart TB
+    %% Data Layer
+    subgraph DATA_LAYER ["DATA LAYER"]
+        raw_cand["Raw Candidate Data<br/><b>(100K+ profiles)</b>"]
+        jd_parser["Job Description<br/><b>Parsing Engine</b>"]
+        beh_signal["Behavioral Signal<br/><b>Discovery</b>"]
+        feat_eng["Feature Engineering<br/><b>(50+ features)</b>"]
+    end
+
+    %% Intelligence Layer
+    subgraph INT_LAYER ["INTELLIGENCE LAYER"]
+        skill_map["Candidate Skill<br/>Mapper & Normalizer"]
+        req_match["Requirement Matcher<br/>& Weight Generator"]
+        disq_eng["Disqualification<br/>Engine"]
+    end
+
+    %% Scoring Layer
+    subgraph SCORING_LAYER ["SCORING LAYER"]
+        atlas_score["<b>Atlas Score Engine</b><br/><small>Technical + Experience + Behavior + Availability - Risk</small>"]
+        explain_layer["Explainability Layer<br/><small>Narratives, Evidence, Gaps</small>"]
+        rank_valid["Ranking Validation<br/>& Signal Importance"]
+    end
+
+    %% Semantic Layer
+    subgraph SEMANTIC_LAYER ["SEMANTIC LAYER"]
+        sem_doc["Semantic Document<br/>Builder"]
+        bge_embed["BGE Embedding Model<br/><b>(768-dim)</b>"]
+        hybrid_scorer["Hybrid Scorer<br/><b>0.80 Atlas + 0.20 Semantic</b>"]
+    end
+
+    %% Decision Layer
+    subgraph DECISION_LAYER ["DECISION LAYER"]
+        hire_rec["Hire Recommendation<br/><small>Strong Hire / Hire / Consider / Reject</small>"]
+        conf_score["Confidence Scoring<br/><b>(0-100%)</b>"]
+        risk_assess["Risk Assessment<br/><small>Low / Medium / High</small>"]
+        final_decision["Final Decisions<br/>& Output"]
+    end
+
+    %% Connections
+    raw_cand --> skill_map
+    jd_parser --> req_match
+    beh_signal --> disq_eng
+    feat_eng --> rank_valid
+
+    skill_map --> atlas_score
+    req_match --> atlas_score
+    disq_eng --> atlas_score
+
+    explain_layer --> atlas_score
+    explain_layer --> rank_valid
+
+    atlas_score --> sem_doc
+    rank_valid --> sem_doc
+
+    sem_doc --> bge_embed
+    bge_embed --> hybrid_scorer
+
+    hybrid_scorer --> hire_rec
+    hybrid_scorer --> conf_score
+    hybrid_scorer --> risk_assess
+
+    hire_rec --> final_decision
+    conf_score --> final_decision
+    risk_assess --> final_decision

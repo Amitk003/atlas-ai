@@ -1,0 +1,46 @@
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
+flowchart TB
+    %% Candidate Pool
+    subgraph CAND_POOL ["CANDIDATE POOL"]
+        pool["<b>100,000+ Candidates</b><br/>Raw JSON/CSV data"]
+    end
+
+    %% Funnel Steps vs Execution Pipelines
+    subgraph FILTER_FUNNEL ["FILTERING FUNNEL"]
+        f100k["<b>100,000 Candidates</b>"]
+        f10k["<b>10,000 Qualified Candidates</b><br/><small>90% eliminated by feature scoring</small>"]
+        f1k["<b>1,000 Top Atlas Candidates</b><br/><small>90% eliminated by Atlas ranking</small>"]
+        f100["<b>100 Final Decisions</b><br/><small>90% eliminated by semantic reranking</small>"]
+    end
+
+    subgraph PIPE_STEPS ["PIPELINE STEPS"]
+        p_feat["<b>Feature Extraction</b><br/><small>50+ features</small>"]
+        p_jd["<b>JD Analysis</b><br/><small>Parsed requirements</small>"]
+        p_atlas["<b>Atlas Scoring</b><br/><small>Multi-signal ranking</small>"]
+        p_sem["<b>Semantic Reranking</b><br/><small>BGE embeddings</small>"]
+    end
+
+    %% Decision Distributions
+    subgraph DEC_DIST ["DECISION DISTRIBUTION"]
+        d_strong["<b>Strong Hire</b><br/>(Top 2)"]
+        d_hire["<b>Hire</b><br/>(47 candidates)"]
+        d_consider["<b>Consider</b><br/>(537 candidates)"]
+        d_reject["<b>Reject</b><br/>(414 candidates)"]
+    end
+
+    %% Connections
+    pool --> f100k
+    pool --> p_feat
+
+    p_feat --> p_jd
+    p_jd --> p_atlas
+    p_atlas --> p_sem
+
+    f100k --> f10k
+    f10k --> f1k
+    f1k --> f100
+
+    f100 --> d_strong
+    f100 --> d_hire
+    f100 --> d_consider
+    f100 --> d_reject

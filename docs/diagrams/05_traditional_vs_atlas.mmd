@@ -1,0 +1,23 @@
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
+flowchart TB
+    %% Left Side - Atlas AI
+    subgraph ATLAS_TRACK ["ATLAS AI — Intelligent Multi-Signal"]
+        a_feat["<b>Multi-Signal Feature Extraction</b><br/><small>50+ features</small>"]
+        a_match["<b>JD-Aware Requirement Matching</b><br/><small>Weighted scoring</small>"]
+        a_score["<b>Atlas Score</b><br/><small>5 dimensions</small>"]
+        a_re["<b>Semantic Reranking</b><br/><small>BGE embeddings</small>"]
+        a_dec["<b>Explainable Decisions</b><br/><small>Narratives + gaps</small>"]
+    end
+
+    %% Right Side - Traditional
+    subgraph TRAD_TRACK ["TRADITIONAL ATS — Keyword Matching"]
+        t_parse["<b>Resume Parsing</b>"]
+        t_match["<b>Keyword Matching</b>"]
+        t_filter["<b>Boolean Filters</b>"]
+        t_score["<b>Simple Scoring</b>"]
+        t_flat["<b>Flat Results</b>"]
+    end
+
+    %% Sequences
+    a_feat --> a_match --> a_score --> a_re --> a_dec
+    t_parse --> t_match --> t_filter --> t_score --> t_flat

@@ -1,0 +1,9 @@
+# Atlas AI - Project Dependencies
+# Only includes packages directly imported by source code.
+# Transitive dependencies (torch, transformers, etc.) are pulled in automatically.
+
+pandas==3.0.3
+numpy==2.4.6
+pyarrow==24.0.0
+tqdm==4.68.1
+sentence-transformers==5.5.1

@@ -1,0 +1,46 @@
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
+flowchart LR
+    %% Main Line Processes
+    raw_data["Raw Data<br/><b>(JSON/CSV)</b>"]
+    p0["Normalization & Exploration<br/><small>Phase 0</small>"]
+    p1["Feature Engineering<br/><small>Phase 1</small>"]
+    p2["JD Parsing & Matching<br/><small>Phase 2</small>"]
+    p3["Atlas Score Computation<br/><small>Phase 3</small>"]
+    p5_7["Validation & Weight Tuning<br/><small>Phase 5 & 7</small>"]
+    p4["Explainability Layer<br/><small>Phase 4</small>"]
+    p6_7["Semantic Reranking<br/><small>Phases 6-7</small>"]
+    p8["Decision Intelligence<br/><small>Phase 8</small>"]
+    p_final["Final Output<br/><b>top_100_candidates.csv</b>"]
+
+    %% File Artifact Cylinders
+    f0[("normalized_candidates.parquet")]
+    f1[("candidate_features.parquet")]
+    f2[("jd_requirements.json")]
+    f3[("candidate_rankings.parquet")]
+    f4[("candidate_explanations.parquet")]
+    f6[("candidate_hybrid_rankings.parquet")]
+    f8[("candidate_decisions.parquet")]
+
+    %% Process Connections
+    raw_data --> p0
+    p0 --> p1
+    p1 --> p2
+    p2 --> p3
+    p3 --> p4
+    p4 --> p6_7
+    p6_7 --> p8
+    p8 --> p_final
+
+    %% Mid-flow validation loop
+    p3 -.-> p5_7
+    p5_7 -.-> p4
+
+    %% Offline Persistent Artifact links
+    p0 -.-> f0
+    p1 -.-> f1
+    p2 -.-> f2
+    p3 -.-> f3
+    p4 -.-> f4
+    p6_7 -.-> f6
+    p8 -.-> f8
+    f8 --> p_final
